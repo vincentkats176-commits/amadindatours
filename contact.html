@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Amadinda Tours &amp; Travel</title>
+  <meta name="description" content="Get in touch to plan your tour. Request a free quote today.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===== HEADER: logo + navigation menu ===== -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="Amadinda Tours &amp; Travel Ltd. logo"></a>
+    <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="contact.html" class="btn">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===== PAGE BANNER ===== -->
+<section class="page-hero" style="--hero-img:url('https://picsum.photos/seed/contacthero/1800/700')">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>Tell us about your dream trip. We reply within 24 hours.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <aside class="info-card reveal">
+        <h3>Let's Talk</h3>
+        <div class="info-item"><span class="ico">📍</span><div><small>Address</small>Pope Paul Memorial Building, above Centenary Bank, Kampala, Uganda</div></div>
+        <div class="info-item"><span class="ico">📞</span><div><small>Phone / WhatsApp</small>+256 772 835084</div></div>
+        <div class="info-item"><span class="ico">✉️</span><div><small>Email</small>amadinda.toursandtravel@gmail.com</div></div>
+        <div class="info-item"><span class="ico">🕒</span><div><small>Opening Hours</small>Mon – Sat: 8:00 AM – 5:00 PM</div></div>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="X / Twitter">x</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </aside>
+
+      <div class="form-card reveal">
+        <h3>Send Us a Message</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field required"><label for="name">Full Name</label><input id="name" name="name" type="text" placeholder="Your name"><div class="error"></div></div>
+            <div class="field required"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@email.com"><div class="error"></div></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" placeholder="+000 000 000 000"></div>
+            <div class="field"><label for="tour">Tour Interest</label>
+              <select id="tour" name="tour">
+                <option>Wildlife Safari</option>
+                <option>Mountain Trekking</option>
+                <option>Beach &amp; Island</option>
+                <option>Culture &amp; Heritage</option>
+                <option>Custom Tour</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="date">Travel Date</label><input id="date" name="date" type="date"></div>
+            <div class="field"><label for="guests">Number of Guests</label><input id="guests" name="guests" type="number" min="1" value="2"></div>
+          </div>
+          <div class="field required"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Tell us about your plans..."></textarea><div class="error"></div></div>
+          <button type="submit" class="btn">Send Message</button>
+          <div class="form-success">Thank you! Your message has been sent. We will be in touch shortly.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>Amadinda Tours and Travel</h4><p>Enjoy Your Every Moment.</p></div>
+      <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="media.html">Media</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Tours</h4><ul><li>Safaris</li><li>Trekking</li><li>Beach Escapes</li><li>Cultural Tours</li></ul></div>
+      <div><h4>Contact</h4><ul><li>amadinda.toursandtravel@gmail.com</li><li>+256 772 835084 / +256 702 835084</li><li>Kampala, Uganda</li></ul></div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="year"></span> Amadinda Tours and Travel. All rights reserved.</div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+<!-- JavaScript file that makes the page interactive -->
+<script src="js/main.js"></script>
+</body>
+</html>

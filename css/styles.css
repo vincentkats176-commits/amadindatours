@@ -1,0 +1,377 @@
+/* =====================================================
+   AMADINDA TOURS & TRAVEL - STYLESHEET
+   Colours are taken from the company logo (blue + white).
+   Change a colour here ONCE and the whole site updates.
+   ===================================================== */
+
+/* ---------- 1. COLOURS & SETTINGS (CSS variables) ---------- */
+:root {
+  --blue: #0060a8;        /* deep blue from the logo ("TRAVEL LTD.") */
+  --sky: #30a0d8;         /* light blue from the logo ("AMADINDA TOURS") */
+  --navy: #00355e;        /* very dark blue, used for the footer */
+  --soft: #eaf5fb;        /* very pale blue, used as a section background */
+  --white: #ffffff;
+  --text: #1b2a3a;        /* main text colour */
+  --grey: #5b6b7b;        /* softer text colour */
+  --radius: 14px;         /* roundness of cards and boxes */
+  --shadow: 0 8px 24px rgba(0, 96, 168, .12);   /* soft blue shadow */
+}
+
+/* ---------- 2. BASIC RESET (applies to every element) ---------- */
+* {
+  box-sizing: border-box;   /* padding is included in an element's width */
+  margin: 0;                /* remove default browser spacing */
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }   /* smooth scrolling for # links */
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;         /* space between lines of text */
+}
+
+img { max-width: 100%; display: block; }   /* images never overflow the screen */
+a { color: inherit; text-decoration: none; }   /* links look like normal text */
+ul { list-style: none; }
+h1, h2, h3 { line-height: 1.2; color: var(--blue); }
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+.container {
+  width: min(1100px, 92%);  /* 1100px wide on big screens, 92% on small ones */
+  margin-inline: auto;      /* centres the container */
+}
+
+.section { padding: 70px 0; }
+.section.soft { background: var(--soft); }   /* pale blue band */
+
+.section-title {            /* heading block above each section */
+  text-align: center;
+  margin-bottom: 40px;
+}
+.section-title h2 { font-size: 2.2rem; margin-bottom: 10px; }
+.section-title p { color: var(--grey); }
+
+.eyebrow {                  /* small label above a heading */
+  display: block;
+  color: var(--sky);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .8rem;
+  margin-bottom: 8px;
+}
+
+/* Grid: puts cards side by side and wraps them on small screens */
+.grid {
+  display: grid;
+  gap: 26px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* ---------- 4. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;     /* fully rounded ends */
+  border: 2px solid var(--blue);
+  background: var(--blue);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s;         /* smooth hover effect */
+}
+.btn:hover { background: var(--sky); border-color: var(--sky); }
+
+.btn-white { background: var(--white); border-color: var(--white); color: var(--blue); }
+.btn-white:hover { background: var(--soft); border-color: var(--soft); }
+
+.btn-outline { background: transparent; border-color: var(--white); }
+.btn-outline:hover { background: var(--white); border-color: var(--white); color: var(--blue); }
+
+/* ---------- 5. HEADER & NAVIGATION ---------- */
+.site-header {
+  position: fixed;          /* stays at the top while scrolling */
+  top: 0; left: 0; right: 0;
+  z-index: 100;             /* sits above other content */
+  background: var(--white);
+  box-shadow: 0 2px 12px rgba(0, 96, 168, .15);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;   /* logo left, links right */
+  height: 76px;
+}
+
+.logo img { height: 46px; width: auto; }
+
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { font-weight: 500; padding: 6px 0; }
+.nav-links a:hover,
+.nav-links a.active { color: var(--sky); }          /* hover + current page */
+.nav-links .btn { padding: 9px 22px; color: var(--white); }   /* Contact button */
+.nav-links .btn:hover { color: var(--white); }
+
+/* The 3-line "hamburger" button (only visible on phones) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 2rem;
+  color: var(--blue);
+}
+
+/* ---------- 6. HERO BANNERS ---------- */
+.hero,
+.page-hero {
+  color: var(--white);
+  text-align: center;
+  /* blue tint laid over a photo, so white text is easy to read */
+  background: linear-gradient(rgba(0, 70, 130, .65), rgba(0, 53, 94, .75)),
+              var(--hero-img, url("https://picsum.photos/seed/travelhero/1800/1000")) center / cover;
+}
+.hero { min-height: 100vh; display: grid; place-items: center; padding: 120px 0 80px; }
+.page-hero { padding: 150px 0 70px; }
+
+.hero h1,
+.page-hero h1 { color: var(--white); font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 14px; }
+.hero .eyebrow { color: var(--white); }
+.hero p { font-size: 1.2rem; max-width: 620px; margin: 0 auto 28px; }
+
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- 7. STATS BAR ---------- */
+.stats { background: var(--blue); color: var(--white); padding: 40px 0; text-align: center; }
+.stats .grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.stat strong { display: block; font-size: 2.4rem; }
+
+/* ---------- 8. CARDS (tours, features, team, testimonials) ---------- */
+.card,
+.feature,
+.testimonial,
+.faq-item,
+.form-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card { overflow: hidden; transition: .3s; }
+.card:hover { transform: translateY(-6px); }       /* lifts up on hover */
+.card img { width: 100%; height: 210px; object-fit: cover; }
+.card-body { padding: 22px; }
+.card-body h3 { margin-bottom: 8px; }
+.card-body p { color: var(--grey); }
+
+.card-meta {                /* "5 Days ... From $000" row */
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.feature { text-align: center; padding: 28px 20px; }
+.feature .icon { font-size: 2.4rem; margin-bottom: 10px; }
+.feature p { color: var(--grey); }
+
+.team-card { text-align: center; }
+.team-card img { height: 260px; }
+.role { color: var(--sky); font-weight: 600; }
+
+.testimonial { padding: 26px; }
+.stars { color: var(--sky); letter-spacing: 3px; margin-bottom: 8px; }
+.testimonial p { font-style: italic; color: var(--grey); margin-bottom: 16px; }
+.person { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.person img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+.person small { display: block; font-weight: 400; color: var(--grey); }
+
+/* ---------- 9. TWO-COLUMN SECTION (image + text) ---------- */
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));   /* stacks on phones */
+  gap: 50px;
+  align-items: center;
+}
+.split img { width: 100%; height: 400px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.split h2 { font-size: 2rem; margin-bottom: 14px; }
+.split p { color: var(--grey); margin-bottom: 14px; }
+
+.check-list { margin: 16px 0 24px; }
+.check-list li::before { content: "✓ "; color: var(--sky); font-weight: 700; }
+
+/* ---------- 10. CALL-TO-ACTION BANNER ---------- */
+.cta {
+  text-align: center;
+  color: var(--white);
+  padding: 80px 0;
+  background: linear-gradient(rgba(0, 96, 168, .9), rgba(0, 96, 168, .9)),
+              url("https://picsum.photos/seed/ctabg/1800/600") center / cover;
+}
+.cta h2 { color: var(--white); font-size: 2.4rem; margin-bottom: 10px; }
+.cta p { margin-bottom: 24px; }
+
+/* ---------- 11. MEDIA PAGE (gallery, filters, lightbox) ---------- */
+.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+.filter-btn {
+  padding: 8px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--blue);
+  background: var(--white);
+  color: var(--blue);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn:hover,
+.filter-btn.active { background: var(--blue); color: var(--white); }
+
+.gallery { columns: 3 250px; column-gap: 16px; }   /* photo columns */
+.gallery-item { position: relative; margin-bottom: 16px; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+.gallery-item.hide { display: none; }              /* JS adds "hide" when filtering */
+.caption {                  /* text that appears on hover */
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 24px 14px 12px;
+  color: var(--white);
+  font-weight: 600;
+  background: linear-gradient(transparent, rgba(0, 53, 94, .85));
+  opacity: 0;
+  transition: .3s;
+}
+.gallery-item:hover .caption { opacity: 1; }
+
+.video-wrap { position: relative; padding-bottom: 56.25%; height: 0; border-radius: var(--radius); overflow: hidden; background: var(--navy); }
+.video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+.lightbox {                 /* full-screen photo viewer, hidden until opened */
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 35, 65, .94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 92vw; max-height: 80vh; border-radius: 8px; }
+.lightbox button {
+  position: absolute;
+  width: 44px; height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--blue);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.lb-close { top: 20px; right: 20px; }
+.lb-prev { left: 20px; }
+.lb-next { right: 20px; }
+.lb-caption { position: absolute; bottom: 20px; width: 100%; text-align: center; color: var(--white); }
+
+/* ---------- 12. CONTACT PAGE ---------- */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px; }
+
+.info-card { background: var(--blue); color: var(--white); padding: 34px; border-radius: var(--radius); }
+.info-card h3 { color: var(--white); font-size: 1.5rem; margin-bottom: 18px; }
+.info-item { display: flex; gap: 14px; margin-bottom: 20px; }
+.info-item small { display: block; opacity: .8; }
+
+.socials { display: flex; gap: 10px; margin-top: 24px; }
+.socials a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--white); color: var(--blue); font-weight: 700; }
+.socials a:hover { background: var(--sky); color: var(--white); }
+
+.form-card { padding: 34px; }
+.form-card h3 { font-size: 1.6rem; margin-bottom: 20px; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-weight: 600; margin-bottom: 6px; }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #c9d8e4;
+  border-radius: 10px;
+  font: inherit;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus { outline: none; border-color: var(--sky); }   /* blue border when typing */
+
+.error { display: none; color: #d32f2f; font-size: .85rem; margin-top: 4px; }   /* hidden until JS finds a mistake */
+.field.invalid input,
+.field.invalid textarea { border-color: #d32f2f; }
+.field.invalid .error { display: block; }
+
+.form-success { display: none; margin-top: 16px; padding: 14px; border-radius: 10px; background: var(--soft); color: var(--blue); font-weight: 600; }
+
+/* ---------- 13. FAQ (click to open) ---------- */
+.faq { max-width: 760px; margin: 0 auto; }
+.faq-item { margin-bottom: 12px; overflow: hidden; }
+.faq-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-q::after { content: "+"; font-size: 1.4rem; color: var(--sky); }
+.faq-item.open .faq-q::after { content: "−"; }      /* + becomes − when open */
+.faq-a { display: none; padding: 0 22px 18px; color: var(--grey); }
+.faq-item.open .faq-a { display: block; }
+
+/* ---------- 14. FOOTER ---------- */
+.site-footer { background: var(--navy); color: #cfe3f2; padding: 60px 0 24px; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 34px; margin-bottom: 36px; }
+.site-footer h4 { color: var(--white); margin-bottom: 14px; }
+.site-footer li { margin-bottom: 8px; }
+.site-footer a:hover { color: var(--sky); }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .2); padding-top: 20px; text-align: center; font-size: .9rem; }
+
+/* ---------- 15. EXTRAS: back-to-top button + scroll animation ---------- */
+#toTop {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  width: 46px; height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: none;            /* JS shows it after scrolling down */
+  z-index: 90;
+}
+#toTop.show { display: block; }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: .7s; }   /* starts hidden */
+.reveal.visible { opacity: 1; transform: none; }                        /* JS adds "visible" */
+
+/* ---------- 16. PHONE MENU (screens 768px wide or smaller) ---------- */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }       /* show the hamburger button */
+  .nav-links {
+    display: none;                        /* menu hidden until tapped */
+    position: absolute;
+    top: 76px; left: 0; right: 0;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 0;
+    background: var(--white);
+    box-shadow: 0 10px 16px rgba(0, 96, 168, .15);
+  }
+  .nav-links.open { display: flex; }     /* JS adds "open" when tapped */
+  .section { padding: 50px 0; }
+}

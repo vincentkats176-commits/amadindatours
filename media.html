@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media | Amadinda Tours &amp; Travel</title>
+  <meta name="description" content="Photos and videos from our tours, destinations and happy travelers.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===== HEADER: logo + navigation menu ===== -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="Amadinda Tours &amp; Travel Ltd. logo"></a>
+    <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="media.html" class="active">Media</a></li>
+      <li><a href="contact.html" class="btn">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===== PAGE BANNER ===== -->
+<section class="page-hero" style="--hero-img:url('https://picsum.photos/seed/mediahero/1800/700')">
+  <div class="container">
+    <h1>Media Gallery</h1>
+    <p>A glimpse of the moments and places waiting for you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="eyebrow">Photos</span>
+      <h2>Moments From Our Tours</h2>
+      <p>Click any photo to view it larger.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="wildlife">Wildlife</button>
+      <button class="filter-btn" data-filter="landscapes">Landscapes</button>
+      <button class="filter-btn" data-filter="travelers">Travelers</button>
+    </div>
+
+    <div class="gallery">
+      <figure class="gallery-item" data-cat="wildlife"><img src="images/IMAGE%205.jpg" alt="Wildlife" loading="lazy"><figcaption class="caption">Savannah Sunrise</figcaption></figure>
+      <figure class="gallery-item" data-cat="travelers"><img src="images/IMAGE%202.jpg" alt="Travelers" loading="lazy"><figcaption class="caption">Group Adventure</figcaption></figure>
+      <figure class="gallery-item" data-cat="landscapes"><img src="images/IMAGE%207.jpg" alt="Landscape" loading="lazy"><figcaption class="caption">Lakeside Calm</figcaption></figure>
+      <figure class="gallery-item" data-cat="wildlife"><img src="images/IMAGE%203.jpg" alt="Wildlife" loading="lazy"><figcaption class="caption">Close Encounter</figcaption></figure>
+    
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALL TO ACTION ===== -->
+<section class="cta">
+  <div class="container reveal">
+    <h2>Want to Be in Our Next Photo?</h2>
+    <p>Join one of our upcoming tours and create your own story.</p>
+    <a href="contact.html" class="btn btn-white">Book Your Tour</a>
+  </div>
+</section>
+
+<div class="lightbox" role="dialog" aria-label="Image viewer">
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous">‹</button>
+  <img src="" alt="">
+  <button class="lb-next" aria-label="Next">›</button>
+  <div class="lb-caption"></div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>Amadinda Tours and Travel</h4><p>Enjoy Your Every Moment.</p></div>
+      <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="media.html">Media</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Tours</h4><ul><li>Safaris</li><li>Trekking</li><li>Beach Escapes</li><li>Cultural Tours</li></ul></div>
+      <div><h4>Contact</h4><ul><li>amadinda.toursandtravel@gmail.com</li><li>+256 772 835084 / +256 702 835084</li><li>Kampala, Uganda</li></ul></div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="year"></span> Amadinda Tours and Travel. All rights reserved.</div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+<!-- JavaScript file that makes the page interactive -->
+<script src="js/main.js"></script>
+</body>
+</html>
